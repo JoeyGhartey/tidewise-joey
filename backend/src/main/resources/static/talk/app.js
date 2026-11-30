@@ -29,10 +29,11 @@ function pickVoice() {
   voice = local.find(v => /GH|NG|GB/.test(v.lang)) || local[0] || null;
   $('voiceInfo').textContent = voice ? `Offline voice: ${voice.name}` : 'WARNING: no offline English voice found. Speech may fail without internet.';
 }
-let player = null;
-function stopSpeech() { speechRun++; window.speechSynthesis?.cancel(); player?.pause(); player = null; }
+let player = null, speaking = false;
+function stopSpeech() { speechRun++; speaking = false; window.speechSynthesis?.cancel(); player?.pause(); player = null; }
 function speak(lines, done) {
   stopSpeech();
+  speaking = true;
   const run = speechRun;
   const clips = [];
   lines.forEach(line => {
@@ -44,7 +45,7 @@ function speak(lines, done) {
   let i = 0;
   const next = () => {
     if (run !== speechRun) return;
-    if (i >= clips.length) return done();
+    if (i >= clips.length) { speaking = false; return done(); }
     const { text, url } = clips[i++];
     let moved = false, guard;
     const advance = () => { if (!moved) { moved = true; clearTimeout(guard); next(); } };
@@ -102,8 +103,9 @@ function apply(res) {
     if (view.call === 'active') idleTimer = setTimeout(() => send({ type: 'timeout' }), view.waitMs);
     if (view.call === 'ending') endTimer = setTimeout(() => send({ type: 'hangup' }), 800);
   };
-  if (res.say) speak(res.say, afterSpeech);
-  else if (res.call === 'active') afterSpeech();
+  if (res.say?.length) speak(res.say, afterSpeech);
+  // empty say: play nothing and keep waiting. A prompt still playing arms the timer when it ends.
+  else if (res.call === 'active') { if (!speaking) afterSpeech(); }
   else if (res.call === 'ending') send({ type: 'hangup' });
   render();
 }
