@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TideWise Voice prototype</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>TideWise Voice</h1>
+  <span class="tag">Prototype · sample data · not a licensed wallet</span>
+  <button id="reset">Reset demo</button>
+</header>
+
+<div id="gate">
+  <button id="start">Start demo</button>
+  <p>Turns on sound.</p>
+</div>
+
+<main>
+  <section aria-labelledby="agentTitle">
+    <h2 id="agentTitle">Agent screen</h2>
+    <form id="agentForm" novalidate>
+      <label>Customer number <input id="phone" inputmode="numeric" autocomplete="off"></label>
+      <label>Amount (GHS) <input id="amount" inputmode="numeric" autocomplete="off"></label>
+      <button id="send">Request cash-out</button>
+    </form>
+    <p id="error" role="alert"></p>
+    <div id="status" role="status" data-s="ready">Ready</div>
+  </section>
+
+  <section aria-labelledby="phoneTitle">
+    <h2 id="phoneTitle">Customer phone <small>(simulated call)</small></h2>
+    <div class="phone">
+      <div class="screen">
+        <div id="callState">No call</div>
+        <div id="entry" aria-label="Digits typed"></div>
+        <div id="dots" aria-label="PIN digits entered"></div>
+      </div>
+      <button id="dial" class="wide">Call TideWise (sample number)</button>
+      <div class="calls">
+        <button id="answer" disabled>Answer</button>
+        <button id="hangup" disabled>Hang up</button>
+      </div>
+      <div id="keypad"></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="capTitle">
+    <h2 id="capTitle">What the customer hears</h2>
+    <label>Speech speed <input id="rate" type="range" min="0.7" max="1.5" step="0.1" value="1"></label>
+    <p id="voiceInfo">Checking voices…</p>
+    <ol id="captions"></ol>
+  </section>
+</main>
+
+<script src="mock-backend.js"></script>
+<script src="real-backend.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

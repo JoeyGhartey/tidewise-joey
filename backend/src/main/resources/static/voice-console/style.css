@@ -1,0 +1,37 @@
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.4 system-ui,sans-serif;background:#0b1f2a;color:#f2f7f8}
+header{display:flex;gap:16px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+h1{font-size:22px;margin:0} h2{font-size:18px;margin-top:0}
+.tag{background:#ffd166;color:#1b1400;padding:3px 10px;border-radius:4px;font-size:14px;font-weight:600}
+#reset{margin-left:auto}
+main{display:grid;grid-template-columns:1fr 320px 1fr;gap:16px;padding:0 20px 20px}
+@media(max-width:900px){main{grid-template-columns:1fr}}
+section{background:#12303f;border-radius:12px;padding:16px}
+label{display:block;margin-bottom:12px}
+input:not([type=range]){display:block;width:100%;font-size:22px;padding:8px;margin-top:4px;border-radius:6px;border:0}
+button{font:inherit;font-weight:600;padding:10px 16px;border:0;border-radius:8px;background:#7bdff2;color:#04212b;cursor:pointer}
+button:disabled{opacity:.35;cursor:default}
+:focus-visible{outline:3px solid #ffd166;outline-offset:2px}
+#error{color:#ffb4a8;min-height:1.4em}
+#status{font-size:30px;font-weight:700;text-align:center;padding:24px 8px;border-radius:10px;background:#274b5c}
+#status[data-s=ringing],#status[data-s=waiting]{background:#ffd166;color:#1b1400}
+#status[data-s=approved]{background:#1f8a4c}
+#status[data-s=declined],#status[data-s=failed],#status[data-s=cancelled],#status[data-s=timeout]{background:#a8322a}
+.phone{background:#050b0e;border-radius:28px;padding:16px}
+.screen{background:#cfe8d5;color:#0c2114;border-radius:10px;padding:14px;text-align:center;min-height:92px}
+#callState{font-size:20px;font-weight:700}
+#dots{font-size:34px;letter-spacing:8px;min-height:44px}
+.calls{display:flex;justify-content:space-between;margin:14px 0}
+#answer{background:#5fd68b} #hangup{background:#ff8a7a}
+.ringing .screen{animation:flash .8s steps(2) infinite}
+@keyframes flash{50%{background:#ffd166}}
+@media(prefers-reduced-motion:reduce){.ringing .screen{animation:none;background:#ffd166}}
+#keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#keypad button{font-size:26px;background:#e8eef0}
+#captions{padding-left:34px;max-height:50vh;overflow:auto}
+#captions li{margin-bottom:6px;opacity:.65} #captions li:last-child{opacity:1;font-size:20px}
+#gate{position:fixed;inset:0;background:#0b1f2aee;display:grid;place-content:center;text-align:center;z-index:2}
+#gate[hidden]{display:none}
+#start{font-size:28px;padding:18px 40px}
+#entry{font-size:24px;letter-spacing:2px;min-height:30px}
+.wide{width:100%;margin-top:14px}
