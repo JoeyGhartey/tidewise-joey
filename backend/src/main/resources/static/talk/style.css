@@ -35,3 +35,15 @@ button:disabled{opacity:.35;cursor:default}
 #start{font-size:28px;padding:18px 40px}
 #entry{font-size:24px;letter-spacing:2px;min-height:30px}
 .wide{width:100%;margin-top:14px}
+
+/* one device, one role */
+body[data-view] main{grid-template-columns:minmax(0,520px);justify-content:center}
+body[data-view=agent] main>section:not(:first-of-type){display:none}
+body[data-view=phone] main>section:first-of-type,body[data-view=phone] #reset{display:none}
+body[data-view=phone]{-webkit-user-select:none;user-select:none}
+body[data-view=phone] header{padding:8px 12px}
+body[data-view=phone] main{padding:0 8px 8px}
+body[data-view=phone] section{padding:8px}
+body[data-view=phone] h2{display:none}
+body[data-view=phone] #keypad button{height:9vh;min-height:56px;font-size:36px;touch-action:manipulation}
+body[data-view=phone] .calls button{width:48%;height:76px;font-size:24px}

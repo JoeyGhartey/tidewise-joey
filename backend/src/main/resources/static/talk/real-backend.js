@@ -8,7 +8,7 @@
   const STATUS = { WAITING_APPROVAL: 'waiting', APPROVED: 'approved', REFUSED: 'declined',
     EXPIRED: 'timeout', PIN_LOCKED: 'failed', DECLINED: 'failed' };
 
-  function create({ base, fetchFn, every }) {
+  function create({ base, fetchFn, every, role }) {
     let callId = null, step = null, ringing = false, buffer = '', swallowHash = false;
     let status = 'ready', cashoutId = null, epoch = 0;
     const api = { SAMPLE: { phone: PHONE } };
@@ -121,6 +121,7 @@
             if (c.status !== 'WAITING_APPROVAL') cashoutId = null;
           }
         }
+        if (role === 'agent') return;              // the agent's screen never rings
         if (step && !step.end) return;
         const inc = await http(`/api/demo/phones/${PHONE}/incoming`);
         if (before !== epoch) return;               // a key or button got in first
@@ -138,7 +139,8 @@
   if (typeof module !== 'undefined') module.exports = { create, PHONE };
   else if (!location.search.includes('mock')) {
     const base = location.protocol === 'file:' ? 'http://localhost:8080' : '';
-    const real = create({ base, fetchFn: (...a) => fetch(...a), every: 1000 });
+    const role = new URLSearchParams(location.search).get('view');
+    const real = create({ base, fetchFn: (...a) => fetch(...a), every: 1000, role });
     root.Backend = real; root.SAMPLE = real.SAMPLE;
   }
 })(this);

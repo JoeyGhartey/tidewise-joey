@@ -3,6 +3,11 @@ const $ = id => document.getElementById(id);
 const STATUS = { ready: 'Ready', ringing: 'Ringing customer', waiting: 'Waiting for approval', approved: 'Approved',
   declined: 'Declined', timeout: 'Timed out', cancelled: 'Cancelled', failed: 'Failed' };
 
+// index.html?view=agent (laptop) or ?view=phone (customer's smartphone); no view shows both
+const VIEW = new URLSearchParams(location.search).get('view');
+if (VIEW) document.body.dataset.view = VIEW;
+if (VIEW === 'phone') $('keypad').before($('error'));   // the phone must show its own errors
+
 let view = { call: 'idle', expect: 'none', pinCount: 0, entry: '', status: 'ready' };
 let audio, voice = null, speechRun = 0, current = null, idleTimer, ringTimer, endTimer;
 let queue = Promise.resolve();
@@ -134,7 +139,10 @@ function press(k) {
 $('start').onclick = () => {
   audio = new (window.AudioContext || window.webkitAudioContext)();
   audio.resume(); beep(700, 150); pickVoice();
-  $('gate').hidden = true; $('amount').focus();
+  $('gate').hidden = true;
+  // mobile browsers only allow speech after it has been used once inside a tap
+  if (VIEW === 'phone') window.speechSynthesis?.speak(new SpeechSynthesisUtterance('Phone ready'));
+  else $('amount').focus();
 };
 $('agentForm').onsubmit = e => {
   e.preventDefault();
@@ -149,7 +157,7 @@ $('reset').onclick = () => {
   send({ type: 'reset' }).then(() => { $('captions').replaceChildren(); $('amount').value = ''; });
 };
 document.addEventListener('keydown', e => {
-  if (e.target.tagName === 'INPUT' || e.repeat || e.ctrlKey || e.metaKey) return;
+  if (VIEW === 'agent' || e.target.tagName === 'INPUT' || e.repeat || e.ctrlKey || e.metaKey) return;
   if (/^[0-9*#]$/.test(e.key)) press(e.key);
   else if (e.key === 'a' && view.call === 'ringing') $('answer').click();
   else if (e.key === 'c' && view.call === 'idle') $('dial').click();
