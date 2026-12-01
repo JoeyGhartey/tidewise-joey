@@ -251,6 +251,17 @@ One ring at a time, in that priority. A safety alert replaces an unanswered `REC
 | POST | `/api/demo/wallets/{phone}/release-held` | Send her waiting payments now (skips the 2-minute wait on stage) |
 | POST | `/api/demo/transfers` | `{fromPhone, toPhone, amount}`: a **simulated** payment, as if the sender confirmed on their phone (skips their PIN; funds, limit and cooling-off still apply). Shows the receive alert on stage. |
 
+## Real phone (SMS): optional, off by default
+
+The stage demo stays on the browser phone (`/talk/index.html`): every call, every key and every spoken confirmation. A real basic phone only adds **texts** as a record. SMS is a backup for her or her trusted contact, not how she uses TideWise: most basic phones cannot read a text aloud.
+
+- `SMS_MODE=android`: a spare Android phone running the open-source "SMS Gateway for Android" app sends the texts from its own SIM, over the local network (`ANDROID_SMS_URL`, `ANDROID_SMS_USER`, `ANDROID_SMS_PASSWORD`). No internet is needed. Default `SMS_MODE=log`: texts go to the demo outbox only.
+- `REAL_PHONES=<sample number>=<real number>`: **only listed phones are ever texted.** Every other sample number stays in the outbox. Real numbers are never written in code, docs or commits.
+- `GET /api/demo/sms?phone=` gives each text a `status`: `SENT` (went to a real phone), `FAILED` (the Android phone did not take it), `SIMULATED` (outbox only), `QUEUED`. The talking phone shows "Sent to her real phone" for `SENT` and "Not delivered" for `FAILED`, and nothing for `SIMULATED`. A failed text never fails a payment.
+- Text to call back (optional, needs internet and a tunnel): a text from a listed real phone to the Android phone makes TideWise ring that wallet back. The ring reaches the browser phone through `GET /api/demo/phones/{phone}/incoming` with `reason` `CALLBACK`; the phone shows "TideWise calling you back". The Android phone reaches the backend with `POST /api/voice/sms`: **TODO (Elikem): request body, signature header and replies. The endpoint is not on `backend/real-phone` yet.**
+- Twilio voice line: built in code, **off** (`VOICE_MODE=twilio`), not used on stage. A paid Twilio number is needed in Ghana. Endpoints: `POST /api/voice/twilio` (a call comes in), `POST /api/voice/twilio/{callId}/input`, `POST /api/voice/twilio/{callId}/timeout`, `POST /api/voice/twilio/status`. Every request must carry a valid Twilio signature, or it gets 403.
+- Setup and fixes: `docs/REAL-PHONE.md` on `backend/real-phone`.
+
 ## Demo seed (sample data only, PIN 1234 for all)
 | Who | Number | Balance | Language | Notes |
 |---|---|---|---|---|
