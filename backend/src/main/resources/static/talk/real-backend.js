@@ -10,7 +10,7 @@
 
   function create({ base, fetchFn, every, role, phone }) {
     const PHONE = phone || DEFAULT_PHONE;
-    let callId = null, step = null, ringing = false, buffer = '', swallowHash = false;
+    let callId = null, step = null, ringing = false, ringReason = null, buffer = '', swallowHash = false;
     let status = 'ready', cashoutId = null, cashoutNotes = [], epoch = 0;
     const api = { SAMPLE: { phone: PHONE } };
 
@@ -31,17 +31,17 @@
       const input = step && step.input;
       const call = ringing ? 'ringing' : !step ? 'idle' : step.end ? 'ending' : 'active';
       const secret = !!(input && input.secret);
-      return { ok: true, error: null, say, call, status, notes: cashoutNotes,
+      return { ok: true, error: null, say, call, status, notes: cashoutNotes, reason: ringing ? ringReason : null,
         expect: call !== 'active' || !input ? 'none' : secret ? 'pin' : 'keys',
         pinCount: secret ? buffer.length : 0,
         entry: input && !secret && input.maxDigits > 1 ? buffer : '',
         waitMs: ringing ? 125000 : input ? input.timeoutSec * 1000 : 20000 };
     }
     function take(next) {
-      step = next; callId = next.callId; ringing = false; buffer = ''; swallowHash = false;
+      step = next; callId = next.callId; ringing = false; ringReason = null; buffer = ''; swallowHash = false;
       return view(toSay(next));
     }
-    function clear() { callId = null; step = null; ringing = false; buffer = ''; swallowHash = false; }
+    function clear() { callId = null; step = null; ringing = false; ringReason = null; buffer = ''; swallowHash = false; }
 
     async function submit(digits, auto) {
       const typed = step.input.maxDigits > 1;
@@ -127,12 +127,21 @@
         if (step && !step.end) return;
         const inc = await http(`/api/demo/phones/${PHONE}/incoming`);
         if (before !== epoch) return;               // a key or button got in first
-        if (inc.ringing && !ringing && !step) { ringing = true; callId = inc.callId; onUpdate(view()); }
+        if (inc.ringing && !ringing && !step) { ringing = true; ringReason = inc.reason || null; callId = inc.callId; onUpdate(view()); }
         else if (!inc.ringing && ringing) { clear(); onUpdate(view()); }
       } catch { /* try again on the next poll */ }
     };
     api.subscribe = (onUpdate, onStatus) => {
       const loop = async () => { await api.poll(onUpdate, onStatus); setTimeout(loop, every); };
+      loop();
+    };
+    /* Texts sent to her number (the demo outbox). Quiet if the demo outbox is off or the server is away. */
+    api.subscribeSms = onList => {
+      if (role === 'agent') return;
+      const loop = async () => {
+        try { const list = await http(`/api/demo/sms?phone=${PHONE}`); if (Array.isArray(list)) onList(list); } catch { /* next time */ }
+        setTimeout(loop, 3000);
+      };
       loop();
     };
     return api;

@@ -1,6 +1,6 @@
 # Status
 
-Update this in every PR. Keep it short. Last updated: Tue 1 Dec, 11:15.
+Update this in every PR. Keep it short. Last updated: Tue 1 Dec, 12:00.
 
 ## Deadlines
 - **Tue 1 Dec midday:** core flow works end to end; blindfolded test.
@@ -30,7 +30,7 @@ Update this in every PR. Keep it short. Last updated: Tue 1 Dec, 11:15.
 | Who | Lane | Task |
 |---|---|---|
 | Elikem + Joey | contract | Agree and freeze `docs/VOICE.md` (this PR) |
-| Joey | voice | **Done and tested by hand (cash-out + notes, send, receive ring, first call, wrong PIN, `#` back):** `static/talk/` on current backend; `notes` on the agent screen; `?phone=`; prompts file (7 keys, `PromptsFileTest` passes); female offline voice with a picker; restyled page. **Still open:** Dagbani recordings (recording sheet ready, no speaker yet) |
+| Joey | voice | **Done and tested by hand (cash-out + notes, send, receive ring, first call, wrong PIN, `#` back):** `static/talk/` on current backend; `notes` on the agent screen; `?phone=`; prompts file (7 keys, `PromptsFileTest` passes); female offline voice with a picker; restyled page. **Also on `voice/real-sms-ui`:** SMS badge on the phone ("Sent to her real phone" / "Not delivered"; nothing for simulated) and a "TideWise calling you back" ring for reason CALLBACK. **Still open:** Dagbani recordings (recording sheet ready, no speaker yet) |
 | Elikem + Joey | demo | One branch with both the backend and `static/talk/`; rehearse on the demo laptop with Wi-Fi off (`DEMO-RUNBOOK`, `stage-check.ps1`) |
 | Paa Akwasi | testing | Blindfolded test at midday; `first-call` reset before each tester; findings in `docs/test-findings.md` |
 | Rahinatu | business | Business model, interviews, consent, agent training plan; Dagbani recordings (incl. `lang.first` in both languages) |
@@ -43,6 +43,13 @@ Update this in every PR. Keep it short. Last updated: Tue 1 Dec, 11:15.
 ## Requests (one lane asking another)
 - Backend → voice: record every key in `docs/VOICE.md` ("Prompt keys and English text"); `lang.first` needs both languages.
 - Backend → voice: the agent screen should show `notes` from the cash-out response.
+- Voice → backend (SMS texts, `SmsTexts`; not edited by Joey):
+  - No text says it is a prototype or uses sample data. Add a short mark, e.g. "TideWise (demo)" at the start, or "Sample data." at the end.
+  - `wallet_held` says "call TideWise and press 4" but names no number. With the SMS-only method there is nothing to call. Name the number, or say "use the TideWise phone".
+  - `wallet_cashout` says "Notes 1x50". Reads badly aloud on a screen reader: "1 note of 50" or "one 50-cedi note".
+  - `wallet_cashout` and `wallet_sent` show the balance. It is her own phone, so OK; confirm that is intended, since anyone holding the phone sees it.
+  - Helper alerts (`wallet_alert.*`) are good: no balance, no PIN. Keep it that way.
+- Voice → backend: `POST /api/voice/sms` is not on `backend/real-phone` (67b97a4), so it is not in `docs/VOICE.md` yet. Push it, with the request body and the signature header, so the contract PR can name them.
 
 ## Open questions
 - Twi: in the code, not offered (the brief asks for English and Dagbani). Keep it out of the menu?

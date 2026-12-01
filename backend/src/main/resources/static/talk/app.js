@@ -94,7 +94,8 @@ function render() {
   $('notes').hidden = $('notesTitle').hidden = notes.length === 0;
   $('status').textContent = STATUS[view.status];
   $('status').dataset.s = view.status;
-  $('callState').textContent = { idle: 'No call', ringing: 'Incoming call: TideWise', active: 'On call', ending: 'Ending call' }[view.call];
+  const ringText = view.reason === 'CALLBACK' ? 'TideWise calling you back' : 'Incoming call: TideWise';
+  $('callState').textContent = { idle: 'No call', ringing: ringText, active: 'On call', ending: 'Ending call' }[view.call];
   document.querySelector('.phone').classList.toggle('ringing', view.call === 'ringing');
   $('entry').textContent = view.entry;
   $('dial').disabled = busy;
@@ -103,6 +104,22 @@ function render() {
   $('hangup').disabled = !busy;
   $('send').disabled = busy;
   document.querySelectorAll('#keypad button').forEach(b => b.disabled = view.expect === 'none');
+}
+
+/* ---------- texts to her phone (only shown once a text really went to a phone) ---------- */
+const BADGE = { SENT: ['Sent to her real phone', 'sent'], FAILED: ['Not delivered', 'failed'] };
+function renderSms(list) {
+  const real = list.some(m => BADGE[m.status]);
+  $('smsBox').hidden = !real;                       // no Android phone set up: the page is unchanged
+  if (!real) return;
+  $('sms').replaceChildren(...list.slice(0, 3).map(m => {
+    const li = document.createElement('li');
+    const text = document.createElement('p'); text.textContent = m.body;
+    li.append(text);
+    const b = BADGE[m.status];                      // SIMULATED gets no badge
+    if (b) li.append(Object.assign(document.createElement('span'), { className: 'badge ' + b[1], textContent: b[0] }));
+    return li;
+  }));
 }
 
 function apply(res) {
@@ -187,3 +204,4 @@ if (window.speechSynthesis) speechSynthesis.onvoiceschanged = pickVoice;
 pickVoice(); render();
 // real server only: it can ring the phone and change the agent's status on its own
 Backend.subscribe?.(apply, status => { view.status = status; render(); });
+Backend.subscribeSms?.(renderSms);
