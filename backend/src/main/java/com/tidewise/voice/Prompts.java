@@ -40,7 +40,7 @@ public class Prompts {
     /** Backend fallback wording. Each prompt is at most two short sentences (AGENTS.md). */
     static final Map<String, String> DEFAULTS = Map.ofEntries(
             Map.entry("main.welcome", "Welcome to TideWise, {name}."),
-            Map.entry("main.keys", "Press star to repeat a message, or 0 on a menu for help."),
+            Map.entry("main.keys", "Press star to repeat a message, 5 to practise the keypad, or 0 on a menu for help."),
             Map.entry("main.menu", "Press 1 for your balance, 2 to send money, 9 for your last transactions, or 3 for language."),
             Map.entry("main.not_registered", "This number has no TideWise wallet yet. Goodbye."),
             Map.entry("main.goodbye", "Thank you for using TideWise. Goodbye."),

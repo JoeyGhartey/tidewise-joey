@@ -103,7 +103,7 @@ class AtVoiceTest {
     void sheDialsInAndHearsTheMenuAsAtXml() throws Exception {
         String xml = inbound("ATs1", "+233245100001");
         assertThat(xml).startsWith("<?xml version=\"1.0\" encoding=\"UTF-8\"?><Response><GetDigits numDigits=\"1\" timeout=\"15\" finishOnKey=\"#\" callbackUrl=\"http://localhost/api/voice/at/c_");
-        assertThat(spoken(xml)).startsWith("Welcome to TideWise, Zuweira. Press star to repeat a message, or 0 on a menu for help. Press 1 for your balance");
+        assertThat(spoken(xml)).startsWith("Welcome to TideWise, Zuweira. Press star to repeat a message, 5 to practise the keypad, or 0 on a menu for help. Press 1 for your balance");
         assertThat(xml).containsPattern("</GetDigits><Redirect>http://localhost/api/voice/at/c_[a-z0-9]+/timeout\\?stepId=\\d+</Redirect></Response>$");
     }
 

@@ -88,7 +88,7 @@ silence clears it, so `#` twice still goes back.
 | `LANGUAGE_FIRST` | `lang.first` | menu | 1 English, 2 Dagbani → `PRACTICE_OFFER` |
 | `PRACTICE_OFFER` | `practice.offer` | menu, 15 s | any key → `PRACTICE`; silence → main menu |
 | `PRACTICE` | `practice.intro`, then one of `practice.5` `.2` `.1` `.0` `.star` `.hash` | menu | the lesson's key → `practice.good`, next lesson; wrong → `practice.wrong`; 3 wrong → `practice.later`, next lesson; after the last → `practice.good`, `practice.done`, welcome, main menu. 1st silence repeats, 2nd skips to the menu |
-| `MAIN_MENU` | `main.welcome`, `main.keys`, [`main.news`], `main.menu`, [`main.cancel_held`] | menu | 1 balance, 2 send, 3 language, 9 last transactions, 5 practise the keypad again (not announced in the menu; said in `help.main`), [4 cancel the waiting send], # menu again. Before her PIN, `main.news` says only THAT there is news; who sent how much comes after the PIN |
+| `MAIN_MENU` | `main.welcome`, `main.keys`, [`main.news`], `main.menu`, [`main.cancel_held`] | menu | 1 balance, 2 send, 3 language, 9 last transactions, 5 practise the keypad again (said in `main.keys` at the welcome, and in `help.main`), [4 cancel the waiting send], # menu again. Before her PIN, `main.news` says only THAT there is news; who sent how much comes after the PIN |
 | `PIN` | `pin.enter` (send, cash-out) or `pin.enter_view` (balance, history) | PIN | 4 digits; wrong → `pin.wrong` + the PIN prompt; # alone cancels |
 | `PIN_LOCKED` | `pin.locked` | none, `end` | |
 | `BALANCE` | [`receive.missed` ×≤3, `receive.more`, right after the PIN], [`balance.held` …], `balance.say` | menu | 9 last transactions, # main menu |
@@ -131,7 +131,7 @@ replaces any key it has (same `{placeholders}`). Keys are fixed once frozen; wor
 | `practice.later` | That is fine. We will carry on. |
 | `practice.done` | Practice complete. Star repeats, 0 is help, and hash goes back. |
 | `main.welcome` | Welcome to TideWise, {name}. |
-| `main.keys` | Press star to repeat a message, or 0 on a menu for help. |
+| `main.keys` | Press star to repeat a message, 5 to practise the keypad, or 0 on a menu for help. |
 | `main.menu` | Press 1 for your balance, 2 to send money, 9 for your last transactions, or 3 for language. |
 | `main.news` | There is news about your money. Press 1 and your PIN to hear it. |
 | `main.cancel_held` | Press 4 to cancel the payment that is waiting. |

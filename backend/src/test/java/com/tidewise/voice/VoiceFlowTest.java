@@ -91,7 +91,7 @@ class VoiceFlowTest {
         assertThat(s.get("state").asText()).isEqualTo("MAIN_MENU");
         assertThat(s.get("lang").asText()).isEqualTo("en");
         assertThat(keys(s)).containsExactly("main.welcome", "main.keys", "main.menu");
-        assertThat(text(s)).startsWith("Welcome to TideWise, Zuweira. Press star to repeat a message, or 0 on a menu for help. Press 1 for your balance");
+        assertThat(text(s)).startsWith("Welcome to TideWise, Zuweira. Press star to repeat a message, 5 to practise the keypad, or 0 on a menu for help. Press 1 for your balance");
         assertThat(s.get("input").get("maxDigits").asInt()).isEqualTo(1);
         assertThat(s.get("input").get("timeoutSec").asInt()).isEqualTo(15);
         assertThat(s.get("input").get("secret").asBoolean()).isFalse();
